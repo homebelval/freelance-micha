@@ -122,6 +122,20 @@ section{padding:96px 0}
 .offer .proof b{color:var(--ink)}
 .offer .btn{align-self:flex-start}
 .offers-note{margin-top:18px;font-size:.85rem;color:var(--ink-3)}
+/* Accompagnement au changement */
+.adopt-steps{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:28px;counter-reset:st}
+.adopt-steps li{counter-increment:st;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.adopt-steps li::before{content:"0" counter(st);font:700 .72rem Inter,sans-serif;letter-spacing:.12em;color:var(--accent-ink)}
+.adopt-steps b{font-size:.98rem;color:var(--ink)}
+.adopt-steps span{font-size:.82rem;color:var(--ink-2);line-height:1.4}
+.missions .offer h3{font-size:1.25rem}
+.scen,.deliv{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.scen h3,.deliv h3{font-family:Inter,sans-serif;font-size:1rem;font-weight:700;margin-bottom:16px}
+.scen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.scen-grid b{display:block;margin-bottom:6px;color:var(--ink)}
+.scen-grid p{font-size:.9rem;color:var(--ink-2);line-height:1.55}
+.deliv .kw{margin-bottom:6px}
+.deliv .offers-note a{font-weight:600}
 .offer.wide{grid-column:1/-1;background:linear-gradient(135deg,var(--surface),var(--accent-soft))}
 .offer.wide ul{display:grid;grid-template-columns:1fr 1fr;gap:7px 24px}
 .offer .proof a{font-weight:600}
@@ -410,3 +424,5 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .lang-hint a{font-weight:700;color:var(--accent-ink);white-space:nowrap}
 .lang-hint button{background:none;border:0;color:var(--ink-3);font-size:1.2rem;cursor:pointer;line-height:1;padding:2px 4px}
 @media (max-width:760px){.nav ul a.lang{display:inline-block;padding:6px 12px;margin:6px 0}.lang-hint{bottom:calc(80px + env(safe-area-inset-bottom,0px));left:16px;right:16px;transform:none}}
+@media (max-width:1100px){.adopt-steps{grid-template-columns:repeat(4,1fr)}.scen-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.adopt-steps{grid-template-columns:1fr 1fr}.scen-grid{grid-template-columns:1fr}}
