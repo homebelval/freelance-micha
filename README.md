@@ -29,7 +29,7 @@ Tout se règle en haut du `<script>` de `index.html` :
   Format : `{q:"Texte", n:"Prénom Nom", r:"Fonction, Entreprise"}`.
 - `QA` : questions / réponses de l'assistant « Une question ? » (réponses préparées, sans IA ni envoi de données).
 
-Les articles de la section Notes sont dans `notes/`. Penser à ajouter chaque nouvel article dans `sitemap.xml`.
+Les articles de la section Notes sont dans `notes/`, dont l'étude de cas Microsoft 365 & Copilot (`notes/formation-microsoft-365-copilot.html`, version anonymisée : le client n'y est pas nommé). Penser à ajouter chaque nouvel article dans `sitemap.xml`.
 L'image de partage (LinkedIn, WhatsApp…) est `og-image.jpg` (1200×630).
 
 ## Version anglaise
