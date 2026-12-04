@@ -122,6 +122,9 @@ section{padding:96px 0}
 .offer .proof b{color:var(--ink)}
 .offer .btn{align-self:flex-start}
 .offers-note{margin-top:18px;font-size:.85rem;color:var(--ink-3)}
+.offer.wide{grid-column:1/-1;background:linear-gradient(135deg,var(--surface),var(--accent-soft))}
+.offer.wide ul{display:grid;grid-template-columns:1fr 1fr;gap:7px 24px}
+.offer .proof a{font-weight:600}
 
 /* METHODE */
 .method{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
@@ -348,6 +351,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .skills{grid-template-columns:1fr;gap:32px}
   .topic-panel{grid-template-columns:1fr}
   .offers{grid-template-columns:1fr}
+  .offer.wide ul{grid-template-columns:1fr}
   .edu-grid{grid-template-columns:1fr 1fr}
   .calc-box{grid-template-columns:1fr}
   .method{grid-template-columns:1fr 1fr;row-gap:36px}

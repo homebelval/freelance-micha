@@ -29,15 +29,15 @@ H=[('<title>Huxa Conseil — Michaël Belval · Transformation Digitale, IA & Au
 ]
 for a,b in H:
     assert s.count(a)==1,a; s=s.replace(a,b)
-s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Huxa Conseil — Michaël Belval, computer engineer and senior project manager: 18 years of experience in digital transformation, applied AI, data and process automation. Based in the South of France (Aix – Avignon – Marseille), working on site and remotely.">',s,count=1)
+s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Huxa Conseil — Michaël Belval, computer engineer and senior project manager: 18 years of experience in digital transformation, applied AI, data, process automation, and Microsoft 365 & Copilot training. Based in the South of France (Aix – Avignon – Marseille), working on site and remotely.">',s,count=1)
 s=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="18 years of project management, from defence and telecoms to digital transformation. From business need to production.">',s,count=1)
 # JSON-LD
 m=re.search(r'<script type="application/ld\+json">(.*?)</script>',s,re.S)
 ld=json.loads(m.group(1))
 ld[0]['url']='https://conseil.huxa.io/en/'
 ld[0]['founder']['jobTitle']='Senior project manager — Digital transformation, AI & Automation'
-ld[0]['founder']['knowsAbout']=['Artificial intelligence','Generative AI','Data','Process automation','Digital transformation','Project management','Product Ownership']
-ld[0]['knowsAbout']=['Generative AI','Data sovereignty','Automation','Data','Digital transformation']
+ld[0]['founder']['knowsAbout']=['Artificial intelligence','Generative AI','Data','Process automation','Digital transformation','Project management','Product Ownership','Microsoft 365','Microsoft 365 Copilot','Professional training']
+ld[0]['knowsAbout']=['Generative AI','Data sovereignty','Automation','Data','Digital transformation','Microsoft 365 & Copilot']
 ld[0]['areaServed']=["Provence-Alpes-Côte d'Azur",'France','Europe']
 for q in ld[1]['mainEntity']:
     q['name']=html.unescape(TR[html.escape(q['name'],quote=False)])
@@ -74,7 +74,8 @@ def mailto(mo):
     subj=unquote(params.get('subject',''))
     SUBJ={'Prise de contact — Huxa Conseil':'Getting in touch — Huxa Conseil',"Demande d'appel de 30 min":'30-minute call request',
           'Huxa Conseil — Diagnostic IA & Data':'Huxa Conseil — AI & Data assessment','Huxa Conseil — POC IA vers la production':'Huxa Conseil — From AI POC to production',
-          'Huxa Conseil — Automatisation des processus':'Huxa Conseil — Process automation','Huxa Conseil — Mission de chef de projet / PO':'Huxa Conseil — Interim project manager / PO'}
+          'Huxa Conseil — Automatisation des processus':'Huxa Conseil — Process automation','Huxa Conseil — Mission de chef de projet / PO':'Huxa Conseil — Interim project manager / PO',
+          'Huxa Conseil — Microsoft 365 & Copilot':'Huxa Conseil — Microsoft 365 & Copilot'}
     out='subject='+quote(SUBJ[subj])
     if 'body' in params: out+='&body='+quote("Hello Michaël,\n\nI'd like a 30-minute call about: \n\nMy availability: \n\nBest regards,")
     return 'mailto:michael.belval@huxa.io?'+out+'"'
