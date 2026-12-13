@@ -111,6 +111,17 @@ Sellbird est un outil local (`~/Developpement/sellbird`) qui n'est pas versionn�
 
 **Résultat :** 617 entreprises ciblées en PACA, avec 122 cabinets d'avocats, 110 d'expertise comptable, 72 organismes de formation, 67 courtiers, 53 cabinets de conseil, 45 transporteurs, etc.
 
+**Recherche de contacts et rédaction (soir du 13/12) :**
+- `sellbird/integrations/email_finder.py` : les accents sont translittérés dans les adresses devinées (Geneviève donne genevieve, et non genevive). Sauvegarde `.bak-avant-accents`.
+- `sellbird/agents/scout.py` : 30 entreprises traitées par passage au lieu de 10. Sauvegarde `.bak-avant-rythme`.
+- Vérification des adresses : ZeroBounce (89 crédits restants) ne sert que pour les messageries Google et Microsoft. Les autres sont vérifiées gratuitement par SMTP.
+- Règles de rédaction propres (`skills/email_rules.md`, activées par `writer.email_rules`) :
+  - e-mails en français de 100 à 150 mots (relance : 60 à 90, dernier e-mail : 30 à 50) ;
+  - accroche métier, présentation, idée d'entrée, preuve réelle uniquement ;
+  - renvoi vers conseil.huxa.io et signature complète.
+  Elles remplacent la consigne d'origine, en anglais et limitée à 30 à 50 mots.
+- Les 25 brouillons courts ont été supprimés avant validation, et les 9 contacts concernés remis à rédiger. Sauvegardes `.bak-avant-regles`.
+
 **À retenir :**
 - Arrêter Sellbird avant de modifier la base. Les scripts de nettoyage le vérifient d'eux-mêmes.
 - Relancer une même recherche Serper ramène les mêmes résultats : il faut changer de villes ou de secteurs.
