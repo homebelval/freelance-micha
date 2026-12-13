@@ -20,10 +20,6 @@ En ligne sur **https://conseil.huxa.io**
 
 La propagation DNS prend de quelques minutes à quelques heures.
 
-## Journal des travaux
-
-Toutes les modifications (site et outil de prospection) sont tracées dans `_journal/JOURNAL.md`. Ce dossier n'est pas publié sur le site, mais il reste visible sur GitHub : n'y mettre aucune donnée sensible.
-
 ## Personnaliser
 
 Tout se règle en haut du `<script>` de `index.html` :
