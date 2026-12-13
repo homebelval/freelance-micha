@@ -79,6 +79,44 @@ Sellbird est un outil local (`~/Developpement/sellbird`) qui n'est pas versionn�
 
 ---
 
+## 2026-12-13 · Sellbird : la recherche d'entreprises passe par Serper
+
+**Constat :** 7 lancements avaient produit 10 entreprises et 4 contacts, dont plusieurs parasites (wordpress.org, solocal.com, liens publicitaires DuckDuckGo).
+
+**Causes trouvées :**
+- `sellbird discover` utilise OpenStreetMap par défaut. Ce moteur ne connaît que les commerces avec vitrine : 0 résultat.
+- `sellbird run` construit ses recherches en anglais, avec des guillemets (`"secteur" "région" "50-1000 employees" company`). Serper ne renvoie alors rien, et Sellbird se rabat sur DuckDuckGo. Il n'interroge que 2 secteurs et 1 zone, et lit des annuaires anglophones (g2, clutch).
+- Le réglage France / français (`SERPER_GL`, `SERPER_HL`) n'était pas réellement lu : Sellbird ne place pas le contenu de `.env` dans l'environnement.
+
+**Corrections (code local, avec sauvegardes `.bak-…`) :**
+- `sellbird/collectors/discover.py` : `_serper_locale` lit aussi le fichier `.env` (correctif v2).
+- `sellbird/agents/scout.py` :
+  - la recherche Serper passe par le réglage France / français ;
+  - les requêtes deviennent « secteur + ville » en français, tirées au hasard, 6 par passage ;
+  - les annuaires anglophones sont désactivés.
+- `sellbird.local.yaml` :
+  - Toulon et Nice ajoutées à la zone ;
+  - « ESN » renommé « entreprise de services du numérique (ESN) », car le sigle seul ramenait l'association étudiante Erasmus ;
+  - « ETI » retiré des secteurs, car le sigle seul ramenait surtout des parasites.
+
+**Recherches lancées :**
+- `sellbird discover --provider serper`, sur Marseille, Aix-en-Provence, Avignon, Toulon et Nice : 354 entreprises.
+- La même recherche sur 17 autres villes de PACA : 747 entreprises.
+- Coût : environ 0,35 $, pris sur les crédits gratuits Serper.
+- Analyse des sites avec `sellbird profile`, qui lit 200 sites au maximum par lancement.
+
+**Nettoyage :**
+- En trois passes, 491 domaines parasites ont été ajoutés à `do_not_contact` et retirés de la base : annuaires, sites d'emploi, organismes publics, communes, hôpitaux publics, barreaux, syndicats, médias, très grands groupes.
+- Aucun e-mail envoyé n'a été touché.
+
+**Résultat :** 617 entreprises ciblées en PACA, avec 122 cabinets d'avocats, 110 d'expertise comptable, 72 organismes de formation, 67 courtiers, 53 cabinets de conseil, 45 transporteurs, etc.
+
+**À retenir :**
+- Arrêter Sellbird avant de modifier la base. Les scripts de nettoyage le vérifient d'eux-mêmes.
+- Relancer une même recherche Serper ramène les mêmes résultats : il faut changer de villes ou de secteurs.
+
+---
+
 ## Modèle pour les prochaines entrées
 
 ```
