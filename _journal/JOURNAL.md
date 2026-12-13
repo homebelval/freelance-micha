@@ -125,6 +125,20 @@ Sellbird est un outil local (`~/Developpement/sellbird`) qui n'est pas versionn�
 **À retenir :**
 - Arrêter Sellbird avant de modifier la base. Les scripts de nettoyage le vérifient d'eux-mêmes.
 - Relancer une même recherche Serper ramène les mêmes résultats : il faut changer de villes ou de secteurs.
+- La nuit (heures de repos), `sellbird run` ne fait rien, jusque vers 7 h. C'est normal.
+- Sellbird écarte de lui-même les contacts dont l'adresse est invalide ou douteuse (`held back … unverified`).
+- Pour la sécurité des envois, une seule personne par entreprise, et tout relire avant de valider dans l'Outbox.
+
+**Lanceur recréé (`~/Desktop/Sellbird.command`) :**
+- Il avait disparu du bureau et a été recréé.
+- Il démarre le tableau de bord, ouvre son adresse dans le navigateur, puis lance `sellbird run`. Fermer la fenêtre arrête les deux.
+- Correctif : `PYTHONUNBUFFERED=1`. Sans lui, l'adresse du tableau de bord n'était pas écrite tout de suite dans `data/dashboard.log`, et le navigateur ne s'ouvrait pas.
+- Secours : l'adresse est reconstruite à partir de `data/dashboard-token`.
+
+**Reste à faire :**
+- Relire le premier lot d'e-mails rédigés avec les nouvelles règles (au premier passage du 14/12 au matin), ajuster le ton si besoin, puis valider.
+- Surveiller les crédits ZeroBounce, et choisir à l'épuisement entre en racheter et ajouter une clé Reoon.
+- Analyser les sites restants si de nouvelles recherches sont lancées : `sellbird profile` lit 200 sites au maximum par lancement.
 
 ---
 
